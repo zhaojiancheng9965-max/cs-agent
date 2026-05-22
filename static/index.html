@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>优选生活馆 - 智能客服与导购</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+</head>
+<body>
+    <div id="app">
+        <!-- 左侧产品面板 -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>🛍 优选好物</h2>
+                <button class="sidebar-close" id="sidebarClose" title="收起侧栏">✕</button>
+            </div>
+
+            <!-- 分类筛选 -->
+            <div class="category-filter">
+                <button class="cat-btn active" data-category="">全部</button>
+                <button class="cat-btn" data-category="数码配件">数码</button>
+                <button class="cat-btn" data-category="美妆护肤">美妆</button>
+                <button class="cat-btn" data-category="生活家居">家居</button>
+                <button class="cat-btn" data-category="健康食品">食品</button>
+            </div>
+
+            <!-- 产品列表 -->
+            <div class="product-list" id="productList">
+                <!-- 动态渲染 -->
+            </div>
+        </aside>
+
+        <!-- 右侧聊天窗口 -->
+        <main class="chat-area">
+            <!-- 顶部栏 -->
+            <header class="chat-header">
+                <button class="sidebar-toggle" id="sidebarToggle" title="打开产品列表">☰</button>
+                <div class="chat-title">
+                    <span class="status-dot"></span>
+                    <h1>优选生活馆 · 智能助手</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="new-chat-btn" id="newChatBtn" title="新对话">+ 新对话</button>
+                </div>
+            </header>
+
+            <!-- 消息列表 -->
+            <div class="messages" id="messages">
+                <!-- 欢迎消息 -->
+                <div class="message assistant">
+                    <div class="avatar">🤖</div>
+                    <div class="bubble">
+                        <p>你好呀！👋 我是优选生活馆的智能助手小优。</p>
+                        <p>你可以问我任何关于产品的问题，也可以让我帮你推荐合适的好物～</p>
+                        <div class="quick-replies">
+                            <button class="quick-btn" data-msg="推荐一款降噪耳机">🎧 推荐降噪耳机</button>
+                            <button class="quick-btn" data-msg="有什么保湿精华推荐？">💧 保湿精华推荐</button>
+                            <button class="quick-btn" data-msg="送朋友什么礼物好？">🎁 送礼推荐</button>
+                            <button class="quick-btn" data-msg="有什么优惠活动？">🔥 优惠活动</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 产品详情弹窗 -->
+            <div class="product-detail-overlay" id="productDetailOverlay">
+                <div class="product-detail-card" id="productDetailCard">
+                    <button class="detail-close" id="detailClose">✕</button>
+                    <div class="detail-image" id="detailImage">📦</div>
+                    <div class="detail-info">
+                        <h3 id="detailName"></h3>
+                        <div class="detail-prices">
+                            <span class="detail-price" id="detailPrice"></span>
+                            <span class="detail-original" id="detailOriginal"></span>
+                        </div>
+                        <p class="detail-desc" id="detailDesc"></p>
+                        <div class="detail-features" id="detailFeatures"></div>
+                        <div class="detail-tags" id="detailTags"></div>
+                        <button class="detail-ask-btn" id="detailAskBtn">💬 咨询这款产品</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 输入区域 -->
+            <div class="input-area">
+                <div class="input-wrapper">
+                    <textarea
+                        id="messageInput"
+                        placeholder="输入消息，按Enter发送..."
+                        rows="1"
+                    ></textarea>
+                    <button class="send-btn" id="sendBtn" title="发送">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 2L11 13"></path>
+                            <path d="M22 2L15 22L11 13L2 9L22 2Z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
